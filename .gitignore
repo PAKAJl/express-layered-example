@@ -1,0 +1,11 @@
+node_modules/
+npm-debug.log*
+
+# локальные базы данных
+data/
+*.db
+*.db-shm
+*.db-wal
+
+.DS_Store
+.env

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Board — Express + SQLite3</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Task&nbsp;Board</h1>
+        <p class="muted">
+          Express + SQLite3 · routes → controllers → services → db
+        </p>
+      </div>
+      <span id="health" class="badge">проверяю API…</span>
+    </header>
+
+    <main>
+      <section id="stats" class="stats"></section>
+
+      <section class="panel">
+        <nav class="tabs">
+          <button class="tab is-active" data-tab="tasks">Задачи</button>
+          <button class="tab" data-tab="users">Пользователи</button>
+        </nav>
+
+        <div id="view-tasks" class="view">
+          <div class="toolbar">
+            <input id="task-search" type="search" placeholder="Поиск по названию…" />
+            <select id="task-status">
+              <option value="">Все статусы</option>
+              <option value="todo">К выполнению</option>
+              <option value="in_progress">В работе</option>
+              <option value="done">Выполнено</option>
+            </select>
+            <select id="task-user">
+              <option value="">Все исполнители</option>
+            </select>
+            <select id="task-sort">
+              <option value="createdAt">Сначала новые</option>
+              <option value="priority">По приоритету</option>
+              <option value="title">По названию</option>
+              <option value="status">По статусу</option>
+            </select>
+            <button id="task-new" class="btn btn-primary">+ Задача</button>
+          </div>
+          <div id="tasks" class="list"></div>
+        </div>
+
+        <div id="view-users" class="view" hidden>
+          <div class="toolbar">
+            <input id="user-search" type="search" placeholder="Поиск по имени или e-mail…" />
+            <button id="user-new" class="btn btn-primary">+ Пользователь</button>
+          </div>
+          <div id="users" class="list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Модальное окно задачи -->
+    <dialog id="task-dialog" class="modal">
+      <form id="task-form">
+        <h2 id="task-dialog-title">Новая задача</h2>
+        <input type="hidden" name="id" />
+
+        <label>
+          <span>Название</span>
+          <input name="title" required minlength="3" maxlength="120" placeholder="Что нужно сделать" />
+        </label>
+
+        <label>
+          <span>Описание</span>
+          <textarea name="description" rows="3" maxlength="2000" placeholder="Детали, необязательно"></textarea>
+        </label>
+
+        <div class="form-row">
+          <label>
+            <span>Статус</span>
+            <select name="status">
+              <option value="todo">К выполнению</option>
+              <option value="in_progress">В работе</option>
+              <option value="done">Выполнено</option>
+            </select>
+          </label>
+          <label>
+            <span>Приоритет</span>
+            <select name="priority">
+              <option value="1">1 — низкий</option>
+              <option value="2">2</option>
+              <option value="3" selected>3 — обычный</option>
+              <option value="4">4</option>
+              <option value="5">5 — высокий</option>
+            </select>
+          </label>
+          <label>
+            <span>Исполнитель</span>
+            <select name="userId" required></select>
+          </label>
+        </div>
+
+        <menu>
+          <button type="button" class="btn" data-close>Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <!-- Модальное окно пользователя -->
+    <dialog id="user-dialog" class="modal">
+      <form id="user-form">
+        <h2 id="user-dialog-title">Новый пользователь</h2>
+        <input type="hidden" name="id" />
+
+        <label>
+          <span>Имя</span>
+          <input name="name" required minlength="2" maxlength="80" placeholder="Иван Соколов" />
+        </label>
+        <label>
+          <span>E-mail</span>
+          <input name="email" type="email" required maxlength="120" placeholder="ivan@example.com" />
+        </label>
+
+        <menu>
+          <button type="button" class="btn" data-close>Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "express-layered-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Пример разбиения монолитного server.js на роуты, контроллеры и сервисы (Express + SQLite3 + public)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "mono": "node legacy/server.monolith.cjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite3": "^5.1.7"
+  }
+}
